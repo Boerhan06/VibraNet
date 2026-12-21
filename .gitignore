@@ -1,0 +1,82 @@
+# ==========================================
+# Python & Bytecode
+# ==========================================
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+.eggs/
+build/
+dist/
+pip-wheel-metadata/
+
+# ==========================================
+# Virtual Environments
+# ==========================================
+.venv/
+venv/
+env/
+ENV/
+.conda/
+
+# ==========================================
+# Testing, Coverage, Lint & Typecheck Caches
+# ==========================================
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.nox/
+.mypy_cache/
+.ruff_cache/
+.cache/
+
+# ==========================================
+# Environment Variables & Secrets
+# ==========================================
+.env
+.env.*
+!.env.example
+
+# ==========================================
+# Raw Datasets (auto-downloaded / large)
+# ==========================================
+data/cwru/*.mat
+data/raw.csv
+
+# ==========================================
+# Generated Artifacts (optional)
+# Uncomment if you don't want to commit trained models/plots
+# ==========================================
+# vibranet/artifacts/*.pt
+# vibranet/artifacts/*.onnx
+# vibranet/artifacts/*.joblib
+# vibranet/artifacts/*.npz
+# vibranet/artifacts/*.h
+# vibranet/artifacts/*.png
+
+# ==========================================
+# Jupyter Notebooks
+# ==========================================
+.ipynb_checkpoints/
+
+# ==========================================
+# Logs & Temporary Files
+# ==========================================
+*.log
+*.tmp
+*.bak
+*.swp
+
+# ==========================================
+# IDE / Editors & OS Files
+# ==========================================
+.vscode/
+.idea/
+*.sublime-workspace
+.DS_Store
+Thumbs.db
+desktop.ini
+ehthumbs.db

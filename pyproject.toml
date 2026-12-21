@@ -1,0 +1,5 @@
+[project]
+name = "vibranet"
+version = "1.0.0"
+description = "1D-CNN & from-scratch NumPy MLP benchmark on raw bearing vibration signals (CWRU) with ONNX Runtime & TinyML C++ export."
+requires-python = ">=3.11"

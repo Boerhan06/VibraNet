@@ -1,0 +1,311 @@
+{
+  "splits": {
+    "train": 2134,
+    "val": 1183,
+    "test": 1188
+  },
+  "raw_csv_dedup": {
+    "rows_after_dedup": 15000,
+    "duplicate_id_rekaman_removed": 220,
+    "rf_accuracy": 0.8116666666666666,
+    "rf_macro_f1": 0.770984831824775,
+    "xgb_accuracy": 0.847,
+    "xgb_macro_f1": 0.8040225082373147
+  },
+  "models": [
+    {
+      "name": "Random Forest",
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "recall_per_class": {
+        "normal": 1.0,
+        "inner_race": 1.0,
+        "outer_race": 1.0,
+        "bola": 1.0
+      },
+      "latency_ms": 112.80065300000085,
+      "model_size_kb": 84.69921875,
+      "confusion_matrix": [
+        [
+          474,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          239,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          238,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          237
+        ]
+      ]
+    },
+    {
+      "name": "XGBoost",
+      "accuracy": 0.98989898989899,
+      "macro_f1": 0.9873840445269018,
+      "recall_per_class": {
+        "normal": 1.0,
+        "inner_race": 1.0,
+        "outer_race": 1.0,
+        "bola": 0.9493670886075949
+      },
+      "latency_ms": 0.6716570000025968,
+      "model_size_kb": 74.9892578125,
+      "confusion_matrix": [
+        [
+          474,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          239,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          238,
+          0
+        ],
+        [
+          0,
+          12,
+          0,
+          225
+        ]
+      ]
+    },
+    {
+      "name": "MLP (NumPy)",
+      "accuracy": 0.9974747474747475,
+      "macro_f1": 0.9968486143171778,
+      "recall_per_class": {
+        "normal": 1.0,
+        "inner_race": 0.99581589958159,
+        "outer_race": 1.0,
+        "bola": 0.9915611814345991
+      },
+      "latency_ms": 0.015083999999963755,
+      "model_size_kb": 26.541015625,
+      "confusion_matrix": [
+        [
+          474,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          238,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          238,
+          0
+        ],
+        [
+          0,
+          2,
+          0,
+          235
+        ]
+      ]
+    },
+    {
+      "name": "1D-CNN (PyTorch)",
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "recall_per_class": {
+        "normal": 1.0,
+        "inner_race": 1.0,
+        "outer_race": 1.0,
+        "bola": 1.0
+      },
+      "latency_ms": 0.591600333336828,
+      "model_size_kb": 195.0830078125,
+      "confusion_matrix": [
+        [
+          474,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          239,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          238,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          237
+        ]
+      ]
+    },
+    {
+      "name": "1D-CNN (ONNX)",
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "recall_per_class": {
+        "normal": 1.0,
+        "inner_race": 1.0,
+        "outer_race": 1.0,
+        "bola": 1.0
+      },
+      "latency_ms": 0.28280200000153854,
+      "model_size_kb": 187.0126953125,
+      "confusion_matrix": [
+        [
+          474,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          239,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          238,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          237
+        ]
+      ]
+    }
+  ],
+  "mlp_details": {
+    "gradient_check_max_rel_error": 1.5332537108771763e-06,
+    "sgd_macro_f1": 0.9779059744048803,
+    "adam_macro_f1": 0.9968486143171778,
+    "sklearn_mlp_accuracy": 1.0,
+    "sklearn_mlp_macro_f1": 1.0
+  },
+  "ablations": [
+    {
+      "num_blocks": 4,
+      "kernel_size": 7,
+      "use_bn": true,
+      "best_val_macro_f1": 1.0,
+      "test_accuracy": 1.0,
+      "test_macro_f1": 1.0,
+      "params": 47316,
+      "name": "4blk_k7_bn"
+    },
+    {
+      "num_blocks": 3,
+      "kernel_size": 7,
+      "use_bn": true,
+      "best_val_macro_f1": 1.0,
+      "test_accuracy": 0.9856902356902357,
+      "test_macro_f1": 0.9821548821548821,
+      "params": 18516,
+      "name": "3blk_k7_bn"
+    },
+    {
+      "num_blocks": 4,
+      "kernel_size": 15,
+      "use_bn": true,
+      "best_val_macro_f1": 1.0,
+      "test_accuracy": 1.0,
+      "test_macro_f1": 1.0,
+      "params": 100692,
+      "name": "4blk_k15_bn"
+    },
+    {
+      "num_blocks": 4,
+      "kernel_size": 7,
+      "use_bn": false,
+      "best_val_macro_f1": 0.9968285258344397,
+      "test_accuracy": 0.9983164983164983,
+      "test_macro_f1": 0.9979035547273303,
+      "params": 47140,
+      "name": "4blk_k7_nobn"
+    }
+  ],
+  "onnx_details": {
+    "max_logit_diff": 9.5367431640625e-07,
+    "onnx_path": "D:\\Projek\\2026\\VibraCheck\\vibranet\\artifacts\\vibranet_cnn.onnx"
+  },
+  "cross_load": [
+    {
+      "train_load_hp": 0,
+      "test_loads_hp": [
+        1,
+        2,
+        3
+      ],
+      "rf_macro_f1": 0.9971880148741451,
+      "cnn_macro_f1": 1.0
+    },
+    {
+      "train_load_hp": 1,
+      "test_loads_hp": [
+        0,
+        2,
+        3
+      ],
+      "rf_macro_f1": 0.9894693228442042,
+      "cnn_macro_f1": 0.9992982450960199
+    },
+    {
+      "train_load_hp": 2,
+      "test_loads_hp": [
+        0,
+        1,
+        3
+      ],
+      "rf_macro_f1": 0.9933367794319673,
+      "cnn_macro_f1": 1.0
+    },
+    {
+      "train_load_hp": 3,
+      "test_loads_hp": [
+        0,
+        1,
+        2
+      ],
+      "rf_macro_f1": 0.9933187756777462,
+      "cnn_macro_f1": 0.9532376033674658
+    }
+  ],
+  "tinyml": {
+    "header_path": "D:\\Projek\\2026\\VibraCheck\\vibranet\\artifacts\\vibranet_tinyml.h",
+    "header_size_kb": 532.7255859375
+  }
+}
